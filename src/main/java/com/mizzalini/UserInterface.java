@@ -1,5 +1,6 @@
 package com.mizzalini;
 
+import java.util.ArrayList;
 import java.util.Scanner;
 
 /**
@@ -29,26 +30,12 @@ public class UserInterface {
             }
     }
 
-    /**
-     * Prompts the player to enter the number of guesses already made.
-     * 
-     * @return the number of guesses already made by the user
-     */
-    public int getNumberOfGuesses() {
-        while (true) {
-            print("How many guesses have you made already? (0-4)");
+    public ArrayList<Word<String, String>> getGuesses() {
+        int numberOfGuesses = getNumberOfGuesses();
 
-            String input = scanner.nextLine().trim();
-            try {
-                int guesses = Integer.parseInt(input);
-                if (guesses >= 0 && guesses <= 4) {
-                    return guesses;
-                }
-            } catch (NumberFormatException e) {
-                // fall through to error message
-            }
-            print("Invalid input. Enter a number between 0 and 4.");
-        }
+        ArrayList<Word<String, String>> previousGuesses = new ArrayList<>();
+
+        return previousGuesses;
     }
 
     public void print(String message) {
@@ -79,6 +66,23 @@ public class UserInterface {
             print("Type 'OKAY' to begin!");
             input = scanner.nextLine().trim();
         } while (!input.equalsIgnoreCase("OKAY"));
+    }
+
+    private int getNumberOfGuesses() {
+        while (true) {
+            print("How many guesses have you made already? (0-4)");
+
+            String input = scanner.nextLine().trim();
+            try {
+                int guesses = Integer.parseInt(input);
+                if (guesses >= 0 && guesses <= 4) {
+                    return guesses;
+                }
+            } catch (NumberFormatException e) {
+                // fall through to error message
+            }
+            print("Invalid input. Enter a number between 0 and 4.");
+        }
     }
 }
 

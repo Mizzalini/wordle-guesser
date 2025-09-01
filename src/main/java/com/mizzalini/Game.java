@@ -25,10 +25,31 @@ public class Game {
     }
 
     // TODO: continue to implement
+    // Note that right now, it will only suggest one word, to keep things simple
     private void startGame() {
         int numberOfGuesses = ui.getNumberOfGuesses();
-        UserData userData = new UserData(numberOfGuesses);
 
-        ui.print("Starting game with " + userData.numberOfGuesses() + " guesses already made...");
+        ui.print("Starting game with " + numberOfGuesses + " guesses already made...");
+
+        // ask for each word and the results. store in the user data.
+        if (numberOfGuesses > 0) {
+            for (int i = 0; i < numberOfGuesses; i++) {
+                switch (i) {
+                    case 0:
+                        ui.print("Please type your first guess: ");
+                    case 1:
+                        ui.print("Please type your second guess: ");
+                    case 2:
+                        ui.print("Please type your third guess: ");
+                    case 3:
+                        ui.print("Please type your fourth guess: ");
+                    default:
+                        ui.print("Error! Shouldn't reach here!");
+                        break;
+                }
+            }
+        }
+
+        // suggest next word
     }
 }

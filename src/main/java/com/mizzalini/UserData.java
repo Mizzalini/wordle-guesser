@@ -3,7 +3,7 @@ package com.mizzalini;
 /**
  * Stores user-specific data.
  */
-public record UserData(int numberOfGuesses) {
+public record UserData(int numberOfGuesses, Word<String, String>[] wordsGuessed) {
 
     /**
      * Creates a new {@code UserData} instance.
@@ -15,5 +15,7 @@ public record UserData(int numberOfGuesses) {
         if (numberOfGuesses < 0 || numberOfGuesses > 4) {
             throw new IllegalArgumentException("Number of guesses must be between 0 and 4 inclusive.");
         }
+
+        // TODO: will need to add checks for invalid words.
     }
 }
